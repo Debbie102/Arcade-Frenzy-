@@ -1,0 +1,96 @@
+[gd_scene load_steps=7 format=3 uid="uid://b40qdh6q2qhdc"]
+
+[ext_resource type="PackedScene" uid="uid://dbwol6el5nyrj" path="res://Arcade Machine.fbx" id="1_talwf"]
+[ext_resource type="Script" path="res://arcade.gd" id="1_x0rkv"]
+[ext_resource type="PackedScene" uid="uid://p62ia86fd27l" path="res://mc_3d.tscn" id="2_5c7wv"]
+[ext_resource type="PackedScene" uid="uid://dn8gcgcbxnt8n" path="res://game_start.tscn" id="4_2wxox"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mdedq"]
+size = Vector3(47.8154, 1.20459, 30.6314)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5vr1w"]
+size = Vector3(9.48267, 3.23389, 0.386353)
+
+[node name="Arcade" type="Node3D"]
+script = ExtResource("1_x0rkv")
+
+[node name="Arcade Machine" parent="." instance=ExtResource("1_talwf")]
+
+[node name="MC_3d" parent="." instance=ExtResource("2_5c7wv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.03495, 0.857493, 6.21352)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.84333, -0.225322, 1.35867)
+shape = SubResource("BoxShape3D_mdedq")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.13161, 1.11694, 10.1871)
+shape = SubResource("BoxShape3D_5vr1w")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.13161, 1.11694, 4.2527)
+shape = SubResource("BoxShape3D_5vr1w")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.13161, 1.11694, 2.25821)
+shape = SubResource("BoxShape3D_5vr1w")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.13161, 1.11694, -1.77697)
+shape = SubResource("BoxShape3D_5vr1w")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.13161, 1.11694, -3.88876)
+shape = SubResource("BoxShape3D_5vr1w")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.13161, 1.11694, -8.17256)
+shape = SubResource("BoxShape3D_5vr1w")
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.51199, -0.225322, 1.04656)
+shape = SubResource("BoxShape3D_mdedq")
+
+[node name="CollisionShape3D9" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.22372, 1.11694, 9.87498)
+shape = SubResource("BoxShape3D_5vr1w")
+
+[node name="CollisionShape3D10" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.22372, 1.11694, 3.94058)
+shape = SubResource("BoxShape3D_5vr1w")
+
+[node name="CollisionShape3D11" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.22372, 1.11694, 1.94609)
+shape = SubResource("BoxShape3D_5vr1w")
+
+[node name="CollisionShape3D12" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.22372, 1.11694, -2.08908)
+shape = SubResource("BoxShape3D_5vr1w")
+
+[node name="CollisionShape3D13" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.22372, 1.11694, -4.20088)
+shape = SubResource("BoxShape3D_5vr1w")
+
+[node name="CollisionShape3D14" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.22372, 1.11694, -8.48467)
+shape = SubResource("BoxShape3D_5vr1w")
+
+[node name="Game_Start" parent="." instance=ExtResource("4_2wxox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.29471, 0.376973, -1.86964)
+
+[node name="pos" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5944, 1.56632, -1.82535)
+
+[node name="pos5" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6898, 1.54908, -8.52542)
+
+[node name="pos2" type="Marker3D" parent="."]
+transform = Transform3D(0.998443, 0, 0.0557867, 0, 1, 0, -0.0557867, 0, 0.998443, -3.82521, 1.66288, 4.29457)
+
+[node name="pos3" type="Marker3D" parent="."]
+transform = Transform3D(0.998443, 0, 0.0557867, 0, 1, 0, -0.0557867, 0, 0.998443, 10.6503, 1.75046, 4.55201)
+
+[node name="pos4" type="Marker3D" parent="."]
+transform = Transform3D(0.998443, 0, 0.0557867, 0, 1, 0, -0.0557867, 0, 0.998443, 10.8791, 1.66306, -8.47833)

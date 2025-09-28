@@ -1,0 +1,94 @@
+[gd_scene load_steps=8 format=3 uid="uid://bvi4fm7fpov3b"]
+
+[ext_resource type="Script" path="res://game.gd" id="1_80nbo"]
+[ext_resource type="Texture2D" uid="uid://c7wlwxwp8orxy" path="res://icon.svg" id="2_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://csb4pb67h5h4m" path="res://black.png" id="3_feb5d"]
+[ext_resource type="FontFile" uid="uid://7lk8811gh0k" path="res://04b_30/04B_30__.TTF" id="3_i2vo0"]
+[ext_resource type="PackedScene" uid="uid://cphtvg6xtr8sw" path="res://mc_2d.tscn" id="4_t3ei6"]
+[ext_resource type="Texture2D" uid="uid://txyv28eaubdj" path="res://enemy_sprite.png" id="5_nykqm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u2o14"]
+size = Vector2(1167, 62.5)
+
+[node name="Node" type="Node"]
+script = ExtResource("1_80nbo")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(570, 470)
+texture = ExtResource("2_e2o6t")
+
+[node name="MC2D" parent="." instance=ExtResource("4_t3ei6")]
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(721, 249)
+
+[node name="Marker2D2" type="Marker2D" parent="."]
+position = Vector2(730, 325)
+
+[node name="Marker2D3" type="Marker2D" parent="."]
+position = Vector2(732, 387)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(732, 387)
+collision_mask = 7
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D"]
+visible = false
+offset_left = -842.0
+offset_top = 45.0
+offset_right = 473.0
+offset_bottom = 112.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-157, 79.25)
+shape = SubResource("RectangleShape2D_u2o14")
+
+[node name="Health" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 148.0
+offset_top = 201.0
+offset_right = -903.0
+offset_bottom = -427.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_i2vo0")
+theme_override_font_sizes/font_size = 12
+text = "Score: "
+
+[node name="EnemySprite" type="Sprite2D" parent="."]
+position = Vector2(773, 295)
+scale = Vector2(3, 3)
+texture = ExtResource("5_nykqm")
+
+[node name="blackout" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(307, 409)
+texture = ExtResource("3_feb5d")
+
+[node name="gameover" type="Label" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -203.0
+offset_top = -88.0
+offset_right = 157.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_fonts/font = ExtResource("3_i2vo0")
+theme_override_font_sizes/font_size = 73
+text = "GAMEOVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="."]
+process_callback = 0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

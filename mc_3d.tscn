@@ -1,0 +1,65 @@
+[gd_scene load_steps=11 format=3 uid="uid://p62ia86fd27l"]
+
+[ext_resource type="Script" path="res://character_body_3d.gd" id="1_h33bu"]
+[ext_resource type="Texture2D" uid="uid://c3555wybqkrdk" path="res://MC_idle/MC0000.png" id="2_icghf"]
+[ext_resource type="Texture2D" uid="uid://d3hilvluxrvkt" path="res://MC_idle/MC0003.png" id="3_4mtv8"]
+[ext_resource type="Texture2D" uid="uid://caq7f0vrq1yd5" path="res://MC_idle/MC0006.png" id="4_tlbly"]
+[ext_resource type="Texture2D" uid="uid://w3wwugv7eco4" path="res://MC_walk/MC_walk0000.png" id="5_itvey"]
+[ext_resource type="Texture2D" uid="uid://hms2rdw2up86" path="res://MC_walk/MC_walk0003.png" id="6_j2656"]
+[ext_resource type="Texture2D" uid="uid://dh31c3xeieapj" path="res://MC_walk/MC_walk0006.png" id="7_ut11l"]
+[ext_resource type="Texture2D" uid="uid://cry31tlqnlkp2" path="res://MC_walk/MC_walk0009.png" id="8_larr1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lo25d"]
+size = Vector3(0.888184, 1, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xqibn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_icghf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_4mtv8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tlbly")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_itvey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_j2656")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ut11l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_larr1")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="MC_3d" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_h33bu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0559082, 0, 0)
+shape = SubResource("BoxShape3D_lo25d")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+billboard = 1
+sprite_frames = SubResource("SpriteFrames_xqibn")
+animation = &"walk"
+frame_progress = 0.723358
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.985553, 0.169367, 0, -0.169367, 0.985553, 0, 0.238901, 0.929525)
+near = 0.028
+far = 4008.9

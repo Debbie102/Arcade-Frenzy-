@@ -1,0 +1,87 @@
+[gd_scene load_steps=8 format=3 uid="uid://cieowls70ga00"]
+
+[ext_resource type="Texture2D" uid="uid://gcwuw6qb0ffo" path="res://gameplay_background.png" id="1_nfsfd"]
+[ext_resource type="Script" path="res://arcade_machine.gd" id="1_orxru"]
+[ext_resource type="PackedScene" uid="uid://dpgg5cushr7e" path="res://mini_game.tscn" id="2_6m7xb"]
+[ext_resource type="Texture2D" uid="uid://derax2x5c8pe8" path="res://gameplay_background2 - Copy.png" id="4_xoyk6"]
+[ext_resource type="PackedScene" uid="uid://cwjhw6gk3j7es" path="res://glitch.tscn" id="5_ptf28"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vdpt"]
+size = Vector2(676, 77)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dgdf4"]
+size = Vector2(73, 375)
+
+[node name="Arcade_Machine" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_orxru")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_nfsfd")
+
+[node name="Control" type="Control" parent="TextureRect"]
+anchors_preset = 0
+offset_left = 288.0
+offset_top = 207.0
+offset_right = 865.0
+offset_bottom = 441.0
+pivot_offset = Vector2(293, 104)
+
+[node name="mini_game" parent="TextureRect/Control" instance=ExtResource("2_6m7xb")]
+visible = false
+layout_mode = 1
+offset_left = -2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = 2.0
+pivot_offset = Vector2(277, 22)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 4
+collision_mask = 9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(576.5, 188.5)
+shape = SubResource("RectangleShape2D_1vdpt")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(585, 477)
+shape = SubResource("RectangleShape2D_1vdpt")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(269.5, 337.5)
+shape = SubResource("RectangleShape2D_dgdf4")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(900, 320)
+shape = SubResource("RectangleShape2D_dgdf4")
+
+[node name="glitch" parent="." instance=ExtResource("5_ptf28")]
+position = Vector2(578, 321)
+scale = Vector2(1.82187, 2.38611)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_xoyk6")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
